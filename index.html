@@ -151,18 +151,6 @@
       var tagField = document.getElementById('tag-field');
       if (tagField) tagField.value = campaign;
     }
-
-    var form = document.getElementById('capture-form');
-    if (!form) return;
-    form.addEventListener('submit', function (evt) {
-      evt.preventDefault();
-      var data = new FormData(form);
-      fetch(form.action, { method: 'POST', body: data, mode: 'no-cors' })
-        .catch(function () { /* opaque no-cors response; navigate regardless */ })
-        .then(function () { window.location.href = 'thanks.html'; });
-      // Fallback in case fetch never settles for any reason.
-      setTimeout(function () { window.location.href = 'thanks.html'; }, 1500);
-    });
   })();
 </script>
 </body>
