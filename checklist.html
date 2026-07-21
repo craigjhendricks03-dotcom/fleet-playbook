@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify-before-DONE — the checklist</title>
+<meta name="description" content="The single discipline that stops &quot;done&quot; from meaning &quot;probably&quot; — plus one worked example.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #55595f;
+    --card-bg: #f6f7f9;
+    --border: #e2e4e8;
+    --accent: #2a5bd7;
+    --code-bg: #eef0f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a;
+      --fg: #eef0f2;
+      --muted: #a7adb6;
+      --card-bg: #1d2025;
+      --border: #2b2f36;
+      --accent: #6d93ff;
+      --code-bg: #22262c;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 56px 24px 90px;
+  }
+  h1 {
+    font-size: clamp(1.7rem, 5vw, 2.3rem);
+    margin: 0 0 10px;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: 1.3rem;
+    margin: 42px 0 16px;
+    font-weight: 700;
+  }
+  .intro { color: var(--muted); font-style: italic; margin: 0 0 32px; }
+  ol { padding-left: 1.2em; }
+  ol li { margin-bottom: 14px; }
+  .one-liner {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-weight: 600;
+  }
+  .example-block {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-top: 18px;
+  }
+  .example-block h3 { margin-top: 0; font-size: 1.05rem; }
+  code {
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.92em;
+  }
+  ul.checks { padding-left: 1.2em; }
+  ul.checks li { margin-bottom: 10px; }
+  hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+  .closing { color: var(--muted); font-style: italic; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Verify-before-DONE &mdash; the checklist (+ one worked example)</h1>
+  <p class="intro">The single discipline that stops &ldquo;done&rdquo; from meaning &ldquo;probably.&rdquo; Works for AI agents you delegate to, and for yourself. Free &mdash; the full playbook and the reusable template pack are separate.</p>
+
+  <h2>The checklist</h2>
+  <p>Before you accept &ldquo;done&rdquo; &mdash; from an agent, a teammate, or yourself &mdash; run these six. It takes a minute and it saves the ship-it-and-it-was-broken afternoon.</p>
+  <ol>
+    <li><strong>Name the check first.</strong> Before doing the work, write down: <em>what observable result would be true if this actually worked?</em> If you can&rsquo;t name one, you can&rsquo;t verify it &mdash; fix that before starting.</li>
+    <li><strong>Run the check.</strong> Actually run it. Don&rsquo;t reason about whether it <em>would</em> pass &mdash; execute the command, hit the endpoint, load the page, read the log.</li>
+    <li><strong>Observe the expected result.</strong> Look at the real output and confirm it matches what you predicted in step 1. &ldquo;It didn&rsquo;t error&rdquo; is not the same as &ldquo;it did the thing.&rdquo;</li>
+    <li><strong>Cite the proof.</strong> The completion note names the check you ran and what it showed &mdash; the exact command + result, or the artifact + how you validated it. &ldquo;Done&rdquo; with no proof is a claim, not a completion.</li>
+    <li><strong>Say &ldquo;unverified&rdquo; honestly.</strong> If a check genuinely couldn&rsquo;t be run, write <code>unverified: &lt;why&gt;</code> &mdash; never imply a verification that didn&rsquo;t happen. A flagged gap is trustworthy; a hidden one is a landmine.</li>
+    <li><strong>Re-verify others&rsquo; &ldquo;done.&rdquo;</strong> If someone (or some agent) reports done, run at least one of their checks yourself before you rely on it or pass it upstream. A claim is not a fact.</li>
+  </ol>
+  <p class="one-liner">The one-line version: <em>a task isn&rsquo;t done until the outcome is tested against reality and the proof is cited.</em></p>
+
+  <hr>
+
+  <h2>One worked example (task &rarr; acceptance &rarr; verified DONE)</h2>
+  <p>A small, real-shaped task, start to finish, so you can see the checklist in motion. (Generic demo domain &mdash; swap in your own.)</p>
+
+  <div class="example-block">
+    <h3>Task</h3>
+    <p>Add cursor-based pagination to the <code>GET /articles</code> endpoint (page size 20).</p>
+
+    <h3>Acceptance &mdash; the checks that define &ldquo;done&rdquo; (named up front, step 1)</h3>
+    <ul class="checks">
+      <li><code>GET /articles</code> returns at most 20 items plus a <code>next_cursor</code>.</li>
+      <li><code>GET /articles?cursor=&lt;next_cursor&gt;</code> returns the next page with no overlap with page 1.</li>
+      <li>The existing single-article route <code>GET /articles/:id</code> still works (no regression).</li>
+      <li>The articles test suite is green.</li>
+    </ul>
+
+    <h3>Verified DONE (steps 2&ndash;5 &mdash; each check run, result cited)</h3>
+    <ul class="checks">
+      <li>Ran <code>curl -s localhost:8000/articles | jq '.items | length'</code> &rarr; <code>20</code>; the response includes <code>"next_cursor": "eyJpZCI6MjB9"</code>. &check;</li>
+      <li>Ran <code>curl -s "localhost:8000/articles?cursor=eyJpZCI6MjB9" | jq '.items[0].id'</code> &rarr; <code>21</code> &mdash; page 2 begins right after page 1, no overlap. &check;</li>
+      <li>Ran <code>curl -s localhost:8000/articles/5 | jq '.title'</code> &rarr; returned the single article &mdash; no regression on the id route. &check;</li>
+      <li>Ran <code>pytest tests/articles</code> &rarr; <code>18 passed</code>. &check;</li>
+      <li><code>unverified: behavior above ~10k articles</code> &mdash; dev has no dataset that large; flagged to check in staging before relying on it. (Step 5 &mdash; an honest gap, not a hidden one.)</li>
+    </ul>
+  </div>
+
+  <p style="margin-top:24px;">Notice what makes this a real &ldquo;done&rdquo;: every acceptance line has a <em>matching check that was actually run</em>, the results are <em>cited</em>, and the one thing that couldn&rsquo;t be checked is <em>named</em>, not buried.</p>
+
+  <hr>
+
+  <p class="closing">That&rsquo;s the free tier. The full playbook (the whole delegation-to-verification system, the reusable templates, and the annotated case studies) is a separate thing &mdash; if you want it, you&rsquo;ll hear about it. For now: run the six steps on your next &ldquo;done&rdquo; and watch how often step 2 changes the answer.</p>
+</main>
+</body>
+</html>

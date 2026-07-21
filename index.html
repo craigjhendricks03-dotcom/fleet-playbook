@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your AI agents trustworthy</title>
+<meta name="description" content="The one discipline that stops &quot;done&quot; from meaning &quot;probably&quot; — plus a worked example you can copy today.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #55595f;
+    --card-bg: #f6f7f9;
+    --border: #e2e4e8;
+    --accent: #2a5bd7;
+    --accent-fg: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a;
+      --fg: #eef0f2;
+      --muted: #a7adb6;
+      --card-bg: #1d2025;
+      --border: #2b2f36;
+      --accent: #6d93ff;
+      --accent-fg: #0c1220;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    line-height: 1.15;
+    margin: 0 0 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .subhead {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin: 0 0 40px;
+    max-width: 52ch;
+  }
+  ul.bullets {
+    list-style: none;
+    margin: 0 0 44px;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  ul.bullets li {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    font-size: 1.02rem;
+  }
+  form {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+  }
+  form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .field-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  input[type="email"] {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 12px 14px;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--fg);
+  }
+  button {
+    flex: 0 0 auto;
+    padding: 12px 22px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--accent-fg);
+    cursor: pointer;
+  }
+  button:hover { filter: brightness(1.05); }
+  .microcopy {
+    margin: 14px 0 0;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  footer {
+    max-width: 640px;
+    margin: 40px auto 0;
+    padding: 0 24px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Make your AI agents trustworthy.</h1>
+  <p class="subhead">The one discipline that stops &ldquo;done&rdquo; from meaning &ldquo;probably&rdquo; — plus a worked example you can copy today.</p>
+
+  <ul class="bullets">
+    <li><strong>The six-step gate</strong> that turns &ldquo;done&rdquo; into &ldquo;done, and here&rsquo;s the proof.&rdquo;</li>
+    <li><strong>One worked blueprint example</strong> — a real-shaped task from spec to verified completion, cited checks and all.</li>
+    <li><strong>From someone who runs a fleet of AI agents</strong>, not a thread of recycled tips.</li>
+  </ul>
+
+  <form id="capture-form" action="https://buttondown.com/api/emails/embed-subscribe/fleetplaybook" method="post">
+    <label for="bd-email">Where should I send it?</label>
+    <div class="field-row">
+      <input type="email" name="email" id="bd-email" placeholder="you@example.com" required>
+      <button type="submit">Get the checklist</button>
+    </div>
+    <input type="hidden" name="embed" value="1">
+    <input type="hidden" name="tag" id="tag-field" value="">
+    <p class="microcopy">the verify-before-DONE checklist + one worked blueprint example, in your inbox in under a minute. No spam; unsubscribe anytime.</p>
+  </form>
+</main>
+<footer>&copy; 2026 Fleet Playbook</footer>
+
+<script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var campaign = params.get('utm_campaign');
+    if (campaign) {
+      var tagField = document.getElementById('tag-field');
+      if (tagField) tagField.value = campaign;
+    }
+
+    var form = document.getElementById('capture-form');
+    if (!form) return;
+    form.addEventListener('submit', function (evt) {
+      evt.preventDefault();
+      var data = new FormData(form);
+      fetch(form.action, { method: 'POST', body: data, mode: 'no-cors' })
+        .catch(function () { /* opaque no-cors response; navigate regardless */ })
+        .then(function () { window.location.href = 'thanks.html'; });
+      // Fallback in case fetch never settles for any reason.
+      setTimeout(function () { window.location.href = 'thanks.html'; }, 1500);
+    });
+  })();
+</script>
+</body>
+</html>
